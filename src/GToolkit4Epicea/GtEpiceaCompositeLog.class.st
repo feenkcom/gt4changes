@@ -59,18 +59,18 @@ GtEpiceaCompositeLog >> createListFor: aView [
 			stencil: [ :item | 
 				item isActive
 					ifTrue: [ BlElement new
-							background: BrGlamorousColors selectedListItemColor;
+							background: BlTheme default status successTextForeground;
 							aptitude: (BrGlamorousWithExplicitTooltipAptitude text: 'Active');
 							size: 12 @ 12;
 							geometry: (BlRoundedRectangleGeometry cornerRadius: 6);
 							margin: (BlInsets left: 14) ]
 					ifFalse: [ BlElement new size: 12 @ 12 ] ]
 			width: 38;
-		column: 'From' text: [ :change | 
-			change startTime
-				ifNil: [ '-' ] 
-				ifNotNil: [ :aDateAndTime | 
-					aDateAndTime printToSeconds ] ];
+		column: 'From'
+			text: [ :change | 
+				change startTime
+					ifNil: [ '-' ]
+					ifNotNil: [ :aDateAndTime | aDateAndTime printToSeconds ] ];
 		actionButtonIcon: BrGlamorousVectorIcons refresh
 			tooltip: 'Reload list of changes'
 			action: [ :aButton :aTab | 

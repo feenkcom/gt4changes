@@ -155,7 +155,7 @@ GtEpiceaChangeElement >> lazyTabsElement [
 GtEpiceaChangeElement >> makeLabel [
 	^ BrLabel new
 		aptitude: (BrGlamorousLabelAptitude new glamorousRegularFontAndSize
-				foreground: Color gray;
+				foreground: self theme label metadataTextForeground;
 				fontSize: 12);
 		text: 'Changes'
 ]

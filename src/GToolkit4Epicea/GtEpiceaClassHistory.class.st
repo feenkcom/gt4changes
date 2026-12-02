@@ -50,13 +50,11 @@ GtEpiceaClassHistory >> entries [
 
 { #category : #'gt - extensions' }
 GtEpiceaClassHistory >> gtViewChangeDescriptionElements [
-	^ {BlTextElement new 
-		padding: (BlInsets all: 0);
-		constraintsDo: [ :c | 
-			c linear vertical alignCenter ];
-		text: (self targetClassName  asRopedText 
-			bold; 
-			glamorousRegularFont)}
+	| aLabel |
+	aLabel := GtEpiceaBrickFactory default
+			emphasizedStringFor: self targetClassName.
+	aLabel aptitude padding: BlInsets empty.
+	^ {aLabel}
 ]
 
 { #category : #'gt - extensions' }

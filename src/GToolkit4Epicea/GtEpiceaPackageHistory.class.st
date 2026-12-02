@@ -34,13 +34,11 @@ GtEpiceaPackageHistory >> entries [
 
 { #category : #'gt - extensions' }
 GtEpiceaPackageHistory >> gtViewChangeDescriptionElements [
-	^ {BlTextElement new 
-		padding: (BlInsets all: 0);
-		constraintsDo: [ :c | 
-			c linear vertical alignCenter ];
-		text: (self targetPackageName  asRopedText 
-			bold; 
-			glamorousRegularFont)}
+	| aLabel |
+	aLabel := GtEpiceaBrickFactory default
+			emphasizedStringFor: self targetPackageName.
+	aLabel aptitude padding: BlInsets empty.
+	^ {aLabel}
 ]
 
 { #category : #'gt - extensions' }

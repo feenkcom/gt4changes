@@ -19,7 +19,7 @@ GtEpiceaNavigationElement >> createNavigationView [
 					collect);
 			asElementDo: [ :aTabGroup | 
 				aTabGroup
-					background: BrGlamorousColors neutralBackgroundColor;
+					background: self theme default navigationBackground;
 					matchParent ]
 ]
 
