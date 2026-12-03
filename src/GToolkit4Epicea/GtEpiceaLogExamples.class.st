@@ -49,3 +49,15 @@ GtEpiceaLogExamples >> simpleLogFromStore [
 	
 	^ logs first
 ]
+
+{ #category : #examples }
+GtEpiceaLogExamples >> traitClassSideChangeHasAPackageName [
+	"The change of a trait's class side affects the package of the trait"
+
+	<gtExample>
+	<return: #EpTraitModification>
+	| change |
+	change := EpTraitModification oldTrait: TAssertable classSide newTrait: TAssertable classSide.
+	self assert: change gtAffectedPackageName equals: TAssertable package name.
+	^ change
+]
