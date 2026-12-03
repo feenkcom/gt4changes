@@ -3,8 +3,6 @@ Extension { #name : #OmEntry }
 { #category : #'*GToolkit4Epicea' }
 OmEntry >> applyCodeChange [
 
-"BrGlamorousDarkTheme new installAsDefault"
-
 	^ content applyCodeChange
 ]
 
