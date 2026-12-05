@@ -259,7 +259,7 @@ GtEpicea >> diffElements [
 										bottom: 5
 										right: 0);
 								action: [ each applyCodeChange ]).
-					element addAptitude: (BrShadowAptitude new width: 1).
+					element addAptitude: BrShadowAptitude new.
 					elements add: element ] ].
 	^ elements
 ]

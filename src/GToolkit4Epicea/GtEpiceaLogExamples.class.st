@@ -7,6 +7,23 @@ Class {
 }
 
 { #category : #examples }
+GtEpiceaLogExamples >> removedTraitHasAPackageName [
+	"The Ring definition of a removed trait keeps the name of its package (a Symbol), that of a trait in the image a package definition"
+
+	<gtExample>
+	<return: #RGTraitDefinition>
+	| removedTrait |
+	removedTrait := (RGTraitDefinition named: #TGtEpiceaLogExamplesRemovedTrait)
+			package: #'GToolkit4Epicea-RemovedPackage';
+			yourself.
+	self assert: removedTrait packageName equals: #'GToolkit4Epicea-RemovedPackage'.
+	self
+		assert: (EpTraitAddition trait: TAssertable) gtAffectedPackageName
+		equals: TAssertable package name.
+	^ removedTrait
+]
+
+{ #category : #examples }
 GtEpiceaLogExamples >> simpleLog [
 	<gtExample>
 	<return: #GtEpiceaLog>
@@ -31,4 +48,16 @@ GtEpiceaLogExamples >> simpleLogFromStore [
 	self assert: logs size > 0.
 	
 	^ logs first
+]
+
+{ #category : #examples }
+GtEpiceaLogExamples >> traitClassSideChangeHasAPackageName [
+	"The change of a trait's class side affects the package of the trait"
+
+	<gtExample>
+	<return: #EpTraitModification>
+	| change |
+	change := EpTraitModification oldTrait: TAssertable classSide newTrait: TAssertable classSide.
+	self assert: change gtAffectedPackageName equals: TAssertable package name.
+	^ change
 ]
