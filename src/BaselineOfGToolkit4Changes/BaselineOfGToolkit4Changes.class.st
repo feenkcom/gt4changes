@@ -14,7 +14,7 @@ BaselineOfGToolkit4Changes >> baseline: spec [
 		spec postLoadDoIt: #'postLoadChanges:'.
 		spec
 			baseline: 'Brick' with: [
-				spec repository: 'github://feenkcom/Brick:v0.9.229/src' ].
+				spec repository: 'github://feenkcom/Brick:v0.9.230/src' ].
 
 		spec package: 'GToolkit4Epicea' with: [
 			spec requires: #(#Brick) ].
